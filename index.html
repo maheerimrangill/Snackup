@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Snack Up | Premium Restaurant Experience</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0d0d0d;
+    color:white;
+    overflow-x:hidden;
+}
+
+body::-webkit-scrollbar{
+    width:8px;
+}
+
+body::-webkit-scrollbar-thumb{
+    background:#ff9f1c;
+    border-radius:10px;
+}
+
+:root{
+    --primary:#ff9f1c;
+    --secondary:#ff4d6d;
+    --dark:#0d0d0d;
+    --light:#f5f5f5;
+    --gray:#a5a5a5;
+}
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:auto;
+}
+
+section{
+    padding:100px 0;
+}
+
+h1,h2,h3,h4{
+    font-family:'Playfair Display',serif;
+}
+
+/* HEADER */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    transition:0.4s;
+}
+
+header.scrolled{
+    background:rgba(0,0,0,0.95);
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.navbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:22px 0;
+}
+
+.logo{
+    font-size:2rem;
+    font-weight:800;
+    color:white;
+}
+
+.logo span{
+    color:var(--primary);
+}
+
+.nav-links{
+    display:flex;
+    gap:35px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:0.95rem;
+    transition:0.3s;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    bottom:-5px;
+    left:0;
+    width:0;
+    height:2px;
+    background:var(--primary);
+    transition:0.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+.nav-btn{
+    background:linear-gradient(45deg,var(--primary),#ff7b00);
+    color:black;
+    padding:12px 24px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.4s;
+}
+
+.nav-btn:hover{
+    transform:translateY(-3px);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    position:relative;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.hero-sub{
+    color:var(--primary);
+    font-size:1rem;
+    letter-spacing:4px;
+    margin-bottom:20px;
+    text-transform:uppercase;
+}
+
+.hero h1{
+    font-size:5rem;
+    line-height:1.1;
+    margin-bottom:25px;
+}
+
+.hero p{
+    color:#d8d8d8;
+    font-size:1.1rem;
+    line-height:1.9;
+    margin-bottom:40px;
+}
+
+.hero-btns{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.primary-btn,
+.secondary-btn{
+    padding:15px 32px;
+    border-radius:50px;
+    text-decoration:none;
+    font-weight:700;
+    transition:0.4s;
+}
+
+.primary-btn{
+    background:linear-gradient(45deg,var(--primary),#ff7300);
+    color:black;
+}
+
+.secondary-btn{
+    border:2px solid white;
+    color:white;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover{
+    transform:translateY(-4px);
+}
+
+.hero-cards{
+    margin-top:60px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.hero-card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+    padding:25px;
+    border-radius:20px;
+}
+
+.hero-card h3{
+    color:var(--primary);
+    font-size:2rem;
+    margin-bottom:8px;
+}
+
+.hero-card p{
+    margin:0;
+    font-size:0.9rem;
+}
+
+/* ABOUT */
+
+.about{
+    background:#111;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title span{
+    color:var(--primary);
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:0.9rem;
+}
+
+.section-title h2{
+    font-size:3rem;
+    margin-top:15px;
+}
+
+.about-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+}
+
+.about-images{
+    position:relative;
+}
+
+.about-images img{
+    width:100%;
+    border-radius:30px;
+    object-fit:cover;
+}
+
+.floating-box{
+    position:absolute;
+    bottom:-30px;
+    right:-30px;
+    background:linear-gradient(45deg,var(--primary),#ff6a00);
+    color:black;
+    padding:30px;
+    border-radius:25px;
+    font-weight:700;
+    box-shadow:0 15px 40px rgba(255,145,0,0.3);
+}
+
+.about-text h2{
+    font-size:3rem;
+    margin-bottom:25px;
+}
+
+.about-text p{
+    color:#c5c5c5;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+.about-features{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+.feature-box{
+    background:#181818;
+    padding:20px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.feature-box h4{
+    margin-bottom:10px;
+    color:var(--primary);
+}
+
+/* MENU */
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+.menu-card{
+    background:#141414;
+    border-radius:28px;
+    overflow:hidden;
+    transition:0.4s;
+    border:1px solid rgba(255,255,255,0.06);
+}
+
+.menu-card:hover{
+    transform:translateY(-10px);
+}
+
+.menu-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+}
+
+.menu-content{
+    padding:28px;
+}
+
+.menu-content h3{
+    margin-bottom:12px;
+    font-size:1.6rem;
+}
+
+.menu-content p{
+    color:#c4c4c4;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.price{
+    color:var(--primary);
+    font-size:1.5rem;
+    font-weight:700;
+}
+
+.order-btn{
+    padding:10px 20px;
+    background:var(--primary);
+    color:black;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:700;
+}
+
+/* EXPERIENCE */
+
+.experience{
+    background:
+    linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1600&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+.experience-wrapper{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    text-align:center;
+}
+
+.exp-box{
+    background:rgba(255,255,255,0.08);
+    padding:40px 20px;
+    border-radius:25px;
+    backdrop-filter:blur(10px);
+}
+
+.exp-box h2{
+    font-size:3rem;
+    color:var(--primary);
+    margin-bottom:10px;
+}
+
+/* GALLERY */
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.gallery-grid img{
+    width:100%;
+    height:280px;
+    object-fit:cover;
+    border-radius:25px;
+    transition:0.4s;
+}
+
+.gallery-grid img:hover{
+    transform:scale(1.04);
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+    background:#111;
+}
+
+.testimonial-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+.testimonial-card{
+    background:#1a1a1a;
+    padding:35px;
+    border-radius:25px;
+    border:1px solid rgba(255,255,255,0.06);
+}
+
+.stars{
+    color:gold;
+    margin-bottom:20px;
+}
+
+.testimonial-card p{
+    line-height:1.9;
+    color:#d0d0d0;
+    margin-bottom:20px;
+}
+
+.client{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.client img{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+/* BOOKING */
+
+.booking-wrapper{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.booking-text h2{
+    font-size:3rem;
+    margin-bottom:25px;
+}
+
+.booking-text p{
+    color:#c7c7c7;
+    line-height:1.9;
+}
+
+.booking-form{
+    background:#151515;
+    padding:40px;
+    border-radius:30px;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+    width:100%;
+    padding:16px;
+    border:none;
+    background:#222;
+    color:white;
+    border-radius:14px;
+    outline:none;
+}
+
+.booking-form button{
+    width:100%;
+    padding:16px;
+    border:none;
+    background:linear-gradient(45deg,var(--primary),#ff6a00);
+    color:black;
+    font-weight:800;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+/* CHEFS */
+
+.chefs-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.chef-card{
+    background:#141414;
+    border-radius:28px;
+    overflow:hidden;
+    text-align:center;
+}
+
+.chef-card img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+}
+
+.chef-content{
+    padding:25px;
+}
+
+.chef-content h3{
+    margin-bottom:10px;
+}
+
+.chef-content p{
+    color:var(--primary);
+}
+
+/* FOOTER */
+
+footer{
+    background:black;
+    padding:80px 0 30px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:40px;
+    margin-bottom:60px;
+}
+
+.footer-about h2{
+    margin-bottom:20px;
+}
+
+.footer-about p{
+    color:#b9b9b9;
+    line-height:1.9;
+}
+
+.footer-links h3{
+    margin-bottom:20px;
+}
+
+.footer-links a{
+    display:block;
+    color:#b9b9b9;
+    text-decoration:none;
+    margin-bottom:12px;
+    transition:0.3s;
+}
+
+.footer-links a:hover{
+    color:var(--primary);
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.08);
+    padding-top:25px;
+    text-align:center;
+    color:#999;
+}
+
+/* FLOATING BUTTON */
+
+.whatsapp{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:#25d366;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:1.6rem;
+    text-decoration:none;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    z-index:1000;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px){
+
+.hero h1{
+    font-size:4rem;
+}
+
+.about-wrapper,
+.booking-wrapper,
+.footer-grid,
+.gallery-grid,
+.experience-wrapper{
+    grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav-links{
+    display:none;
+}
+
+.hero h1{
+    font-size:3rem;
+}
+
+.hero-cards,
+.about-wrapper,
+.booking-wrapper,
+.gallery-grid,
+.experience-wrapper,
+.footer-grid{
+    grid-template-columns:1fr;
+}
+
+.section-title h2,
+.about-text h2,
+.booking-text h2{
+    font-size:2.3rem;
+}
+
+.hero-btns{
+    flex-direction:column;
+}
+
+.about-features{
+    grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header id="header">
+<div class="container navbar">
+<div class="logo">Snack<span>Up</span></div>
+
+<div class="nav-links">
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#menu">Menu</a>
+<a href="#gallery">Gallery</a>
+<a href="#chef">Chefs</a>
+<a href="#contact">Contact</a>
+</div>
+
+<a href="#booking" class="nav-btn">Book Table</a>
+</div>
+</header>
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+<div class="hero-sub">Premium Fine Dining Restaurant</div>
+<h1>Luxury Taste Beyond Expectations</h1>
+<p>
+Snack Up delivers an unforgettable dining experience with premium recipes, elegant interiors, professional chefs, and a luxury atmosphere designed for modern food lovers.
+</p>
+
+<div class="hero-btns">
+<a href="#menu" class="primary-btn">Explore Menu</a>
+<a href="#booking" class="secondary-btn">Reserve Now</a>
+</div>
+
+<div class="hero-cards">
+<div class="hero-card">
+<h3>15+</h3>
+<p>Years of Experience</p>
+</div>
+
+<div class="hero-card">
+<h3>50K+</h3>
+<p>Happy Customers</p>
+</div>
+
+<div class="hero-card">
+<h3>120+</h3>
+<p>Premium Dishes</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container">
+
+<div class="section-title">
+<span>About Us</span>
+<h2>Where Luxury Meets Flavor</h2>
+</div>
+
+<div class="about-wrapper">
+<div class="about-images">
+<img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1200&auto=format&fit=crop" alt="Restaurant">
+
+<div class="floating-box">
+Award Winning Restaurant
+</div>
+</div>
+
+<div class="about-text">
+<h2>Premium Restaurant Experience In Every Bite</h2>
+
+<p>
+Snack Up is a modern luxury restaurant focused on world-class taste, premium customer service, and unforgettable dining moments. Our chefs craft each dish with perfection and creativity.
+</p>
+
+<p>
+From romantic dinners to family celebrations and business meetings, Snack Up provides a sophisticated environment with exceptional food quality.
+</p>
+
+<div class="about-features">
+<div class="feature-box">
+<h4>Luxury Interior</h4>
+<p>Elegant modern atmosphere with premium seating and lighting.</p>
+</div>
+
+<div class="feature-box">
+<h4>Fresh Ingredients</h4>
+<p>Only high-quality and fresh ingredients are used daily.</p>
+</div>
+
+<div class="feature-box">
+<h4>Professional Chefs</h4>
+<p>Expert chefs with international culinary experience.</p>
+</div>
+
+<div class="feature-box">
+<h4>Fast Service</h4>
+<p>Professional and customer-friendly dining experience.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="menu">
+<div class="container">
+
+<div class="section-title">
+<span>Signature Menu</span>
+<h2>Our Best Selling Dishes</h2>
+</div>
+
+<div class="menu-grid">
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop" alt="Pizza">
+<div class="menu-content">
+<h3>Italian Supreme Pizza</h3>
+<p>Loaded with premium cheese, fresh toppings, and authentic Italian flavors.</p>
+<div class="price-row">
+<div class="price">Rs. 2,499</div>
+<a href="#" class="order-btn">Order</a>
+</div>
+</div>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1200&auto=format&fit=crop" alt="Burger">
+<div class="menu-content">
+<h3>Double Beef Burger</h3>
+<p>Juicy grilled beef burger layered with signature sauces and crispy fries.</p>
+<div class="price-row">
+<div class="price">Rs. 1,899</div>
+<a href="#" class="order-btn">Order</a>
+</div>
+</div>
+</div>
+
+<div class="menu-card">
+<img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop" alt="Steak">
+<div class="menu-content">
+<h3>Premium Steak</h3>
+<p>Perfectly grilled steak served with rich sauce and gourmet vegetables.</p>
+<div class="price-row">
+<div class="price">Rs. 4,299</div>
+<a href="#" class="order-btn">Order</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="experience">
+<div class="container">
+
+<div class="section-title">
+<span>Why Choose Us</span>
+<h2>We Create Experiences</h2>
+</div>
+
+<div class="experience-wrapper">
+<div class="exp-box">
+<h2>4.9</h2>
+<p>Customer Rating</p>
+</div>
+
+<div class="exp-box">
+<h2>25+</h2>
+<p>Professional Chefs</p>
+</div>
+
+<div class="exp-box">
+<h2>100%</h2>
+<p>Fresh Ingredients</p>
+</div>
+
+<div class="exp-box">
+<h2>24/7</h2>
+<p>Online Booking</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="gallery">
+<div class="container">
+
+<div class="section-title">
+<span>Restaurant Gallery</span>
+<h2>Inside Snack Up</h2>
+</div>
+
+<div class="gallery-grid">
+<img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?q=80&w=1200&auto=format&fit=crop">
+<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1200&auto=format&fit=crop">
+</div>
+</div>
+</section>
+
+<section class="testimonials">
+<div class="container">
+
+<div class="section-title">
+<span>Testimonials</span>
+<h2>What Customers Say</h2>
+</div>
+
+<div class="testimonial-grid">
+
+<div class="testimonial-card">
+<div class="stars">★★★★★</div>
+<p>
+One of the best restaurant experiences I have ever had. The environment, food quality, and customer service were truly premium.
+</p>
+<div class="client">
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+<div>
+<h4>Sarah Ahmed</h4>
+<span>Food Blogger</span>
+</div>
+</div>
+</div>
+
+<div class="testimonial-card">
+<div class="stars">★★★★★</div>
+<p>
+Snack Up feels like an international luxury restaurant. Their steaks and burgers are absolutely outstanding.
+</p>
+<div class="client">
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+<div>
+<h4>Ali Hassan</h4>
+<span>Business Owner</span>
+</div>
+</div>
+</div>
+
+<div class="testimonial-card">
+<div class="stars">★★★★★</div>
+<p>
+Beautiful interior design and delicious food. Perfect place for family dinners and celebrations.
+</p>
+<div class="client">
+<img src="https://randomuser.me/api/portraits/women/65.jpg">
+<div>
+<h4>Maham Khan</h4>
+<span>Influencer</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="chef">
+<div class="container">
+
+<div class="section-title">
+<span>Master Chefs</span>
+<h2>Meet Our Professionals</h2>
+</div>
+
+<div class="chefs-grid">
+
+<div class="chef-card">
+<img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?q=80&w=1200&auto=format&fit=crop">
+<div class="chef-content">
+<h3>Chef Daniel</h3>
+<p>Italian Cuisine Expert</p>
+</div>
+</div>
+
+<div class="chef-card">
+<img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?q=80&w=1200&auto=format&fit=crop">
+<div class="chef-content">
+<h3>Chef Alex</h3>
+<p>Steak Specialist</p>
+</div>
+</div>
+
+<div class="chef-card">
+<img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?q=80&w=1200&auto=format&fit=crop">
+<div class="chef-content">
+<h3>Chef Maria</h3>
+<p>Dessert Master</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="booking">
+<div class="container">
+
+<div class="booking-wrapper">
+
+<div class="booking-text">
+<div class="section-title" style="text-align:left;margin-bottom:30px;">
+<span>Reservation</span>
+<h2>Book Your Luxury Dining Experience</h2>
+</div>
+
+<p>
+Reserve your table online and enjoy an unforgettable dining experience with premium food, elegant interiors, and exceptional service.
+</p>
+</div>
+
+<div class="booking-form">
+<form>
+<div class="form-group">
+<input type="text" placeholder="Full Name" required>
+</div>
+
+<div class="form-group">
+<input type="email" placeholder="Email Address" required>
+</div>
+
+<div class="form-group">
+<input type="tel" placeholder="Phone Number" required>
+</div>
+
+<div class="form-group">
+<select>
+<option>Select Guests</option>
+<option>2 Guests</option>
+<option>4 Guests</option>
+<option>6 Guests</option>
+<option>10 Guests</option>
+</select>
+</div>
+
+<div class="form-group">
+<textarea rows="5" placeholder="Special Request"></textarea>
+</div>
+
+<button type="submit">Reserve Table</button>
+</form>
+</div>
+
+</div>
+</div>
+</section>
+
+<footer id="contact">
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-about">
+<h2>Snack Up</h2>
+<p>
+Snack Up is a premium luxury restaurant delivering world-class dining experiences with modern interiors, professional chefs, and unforgettable flavors.
+</p>
+</div>
+
+<div class="footer-links">
+<h3>Quick Links</h3>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#menu">Menu</a>
+<a href="#gallery">Gallery</a>
+</div>
+
+<div class="footer-links">
+<h3>Contact</h3>
+<a href="#">+92 300 1234567</a>
+<a href="#">snackup@email.com</a>
+<a href="#">Main City Road, Pakistan</a>
+</div>
+
+<div class="footer-links">
+<h3>Opening Hours</h3>
+<a href="#">Mon - Fri : 12PM - 11PM</a>
+<a href="#">Saturday : 1PM - 1AM</a>
+<a href="#">Sunday : Closed</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 Snack Up Restaurant. All Rights Reserved.
+</div>
+
+</div>
+</footer>
+
+<a href="#" class="whatsapp">✆</a>
+
+<script>
+
+window.addEventListener('scroll',()=>{
+    const header=document.getElementById('header');
+
+    if(window.scrollY>50){
+        header.classList.add('scrolled');
+    }
+    else{
+        header.classList.remove('scrolled');
+    }
+});
+
+</script>
+
+</body>
+</html>
